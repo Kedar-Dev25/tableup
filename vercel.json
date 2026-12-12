@@ -1,9 +1,10 @@
 
 {
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
-      "destination": "/kitchen.html"
+      "destination": "/kitchen.html",
+      "permanent": false
     }
   ]
 }
