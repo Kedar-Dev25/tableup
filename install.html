@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+
+  <title>Install TableUp Kitchen</title>
+
+  <link rel="manifest" href="./manifest.json">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #f3f4f6;
+      font-family: Arial, sans-serif;
+      color: #111827;
+    }
+
+    .install-container {
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+
+    .app-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      object-fit: cover;
+      margin-bottom: 20px;
+      background: white;
+    }
+
+    h1 {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .install-btn {
+      width: 100%;
+      margin-top: 38px;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #111827;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .install-btn:active {
+      transform: scale(0.98);
+    }
+
+    .message {
+      margin-top: 16px;
+      color: #6b7280;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="install-container">
+
+    <img
+      src="./icons/icon-192.png"
+      alt="TableUp Logo"
+      class="app-icon"
+    >
+
+    <h1>TableUp Kitchen</h1>
+
+    <p class="subtitle">
+      Restaurant Kitchen Management
+    </p>
+
+    <button class="install-btn" id="installButton">
+      ↓ Install App
+    </button>
+
+    <p class="message" id="message"></p>
+
+  </main>
+
+  <script>
+    let deferredPrompt = null;
+
+    const installButton = document.getElementById("installButton");
+    const message = document.getElementById("message");
+
+    // Register service worker
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", async () => {
+        try {
+          await navigator.serviceWorker.register("./service-worker.js");
+        } catch (error) {
+          console.error("Service worker error:", error);
+        }
+      });
+    }
+
+    // Check whether app is already installed
+    function isInstalled() {
+      return window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+    }
+
+    if (isInstalled()) {
+      installButton.textContent = "App Already Installed";
+      installButton.disabled = true;
+    }
+
+    // Capture browser installation event
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+    });
+
+    // Install app
+    installButton.addEventListener("click", async () => {
+
+      if (isInstalled()) return;
+
+      if (!deferredPrompt) {
+        message.textContent =
+          "Open your browser menu and choose Install app or Add to Home Screen.";
+        return;
+      }
+
+      deferredPrompt.prompt();
+
+      const result = await deferredPrompt.userChoice;
+
+      if (result.outcome === "accepted") {
+        message.textContent = "TableUp Kitchen installation started.";
+      }
+
+      deferredPrompt = null;
+    });
+
+    // Installation completed
+    window.addEventListener("appinstalled", () => {
+      installButton.textContent = "App Installed ✓";
+      installButton.disabled = true;
+      message.textContent = "TableUp Kitchen is ready to use.";
+    });
+  </script>
+
+</body>
+</html>
