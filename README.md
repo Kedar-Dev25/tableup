@@ -6,11 +6,12 @@
 TableUp is a QR-based restaurant ordering system designed to make dining more convenient for customers and daily operations simpler for restaurant staff.
 
 <p align="center">
-  <a href="https://kitchen-cheff.vercel.app">
-    <img src="https://img.shields.io/badge/Visit_Live_Demo-111827?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"/>
-  </a>
+
   <a href="https://github.com/user-attachments/assets/9f8d90b9-593a-43bc-b00a-4af2ab91c246">
     <img src="https://img.shields.io/badge/Watch_Product_Demo-EA580C?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch Product Demo"/>
+  </a>
+    <a href="https://kitchen-cheff.vercel.app">
+    <img src="https://img.shields.io/badge/Visit_Live_Demo-111827?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"/>
   </a>
 </p>
 
