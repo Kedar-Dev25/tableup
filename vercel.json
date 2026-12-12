@@ -1,8 +1,8 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
-      "destination": "/install.html"
+      "src": "^/$",
+      "dest": "/install.html"
     }
   ]
 }
