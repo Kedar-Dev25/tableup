@@ -60,6 +60,78 @@
 .install-btn[hidden] {
   display: none;
 }
+
+
+/* TableUp App Installation */
+.install-panel {
+  margin-top: 16px;
+  padding: 12px;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.install-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.install-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: white;
+}
+
+.install-title {
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.install-subtitle {
+  color: #9ca3af;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.install-btn {
+  flex-shrink: 0;
+  padding: 10px 13px;
+  background: #f59e0b;
+  color: #111827;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.install-btn:active {
+  transform: scale(0.97);
+}
+
+.install-panel[hidden] {
+  display: none;
+}
+
+.install-note {
+  display: none;
+  color: #fcd34d;
+  font-size: 11px;
+  margin-top: 9px;
+  line-height: 1.5;
+}
+
+.install-note.show {
+  display: block;
+}
     .brand {
       font-size: 20px;
       font-weight: 800;
@@ -464,9 +536,28 @@
     </div>
 
     <p class="header-subtitle">Restaurant Order Management</p>
-    <button id="install-app-btn" class="install-btn">
-  ↓ Install TableUp Kitchen
-</button>
+<div class="install-panel" id="install-panel">
+
+  <div class="install-info">
+    <img
+      src="./icons/icon-192.png"
+      class="install-icon"
+      alt="TableUp"
+    >
+
+    <div>
+      <div class="install-title">TableUp Kitchen</div>
+      <div class="install-subtitle">Install for quick access</div>
+    </div>
+  </div>
+
+  <button id="install-app-btn" class="install-btn">
+    ↓ Install App
+  </button>
+
+</div>
+
+<p class="install-note" id="install-note"></p>
   </header>
 
   <main class="main">
@@ -924,7 +1015,13 @@
   </script>
 
 <script>
-  // 1. Register the Service Worker
+  let deferredPrompt = null;
+
+  const installButton = document.getElementById("install-app-btn");
+  const installPanel = document.getElementById("install-panel");
+  const installNote = document.getElementById("install-note");
+
+  // Register Service Worker only once
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", async () => {
       try {
@@ -933,68 +1030,64 @@
         );
 
         console.log("Service Worker registered:", registration.scope);
+
       } catch (error) {
         console.error("Service Worker registration failed:", error);
       }
     });
   }
 
-  // 2. Get the Install button
-  
-let deferredPrompt = null;
-
-const installButton = document.getElementById("install-app-btn");
-
-// Register Service Worker
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", async () => {
-    try {
-      const registration = await navigator.serviceWorker.register(
-        "./service-worker.js"
-      );
-
-      console.log("Service Worker registered:", registration.scope);
-    } catch (error) {
-      console.error("Service Worker registration failed:", error);
-    }
-  });
-}
-
-// Detect installation availability
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-
-  deferredPrompt = event;
-  installButton.hidden = false;
-
-  console.log("PWA installation is available");
-});
-
-// Install button
-installButton.addEventListener("click", async () => {
-
-  if (!deferredPrompt) {
-    alert(
-      "To install TableUp Kitchen, open your browser menu and select 'Install app' or 'Add to Home screen'."
-    );
-    return;
+  // Hide installation UI if already running as an installed app
+  function isStandalone() {
+    return window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
   }
 
-  deferredPrompt.prompt();
+  if (isStandalone()) {
+    installPanel.hidden = true;
+  }
 
-  const result = await deferredPrompt.userChoice;
+  // Browser tells us when native installation is available
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
 
-  console.log("Installation result:", result.outcome);
+    deferredPrompt = event;
 
-  deferredPrompt = null;
-  installButton.hidden = true;
-});
+    console.log("TableUp installation is available");
+  });
 
-// Detect successful installation
-window.addEventListener("appinstalled", () => {
-  installButton.hidden = true;
-  console.log("TableUp Kitchen installed!");
-});
+  // Install button
+  installButton.addEventListener("click", async () => {
+
+    if (!deferredPrompt) {
+      installNote.textContent =
+        "Open your browser menu and select 'Install app' or 'Add to Home screen'.";
+
+      installNote.classList.add("show");
+      return;
+    }
+
+    deferredPrompt.prompt();
+
+    const result = await deferredPrompt.userChoice;
+
+    console.log("Installation result:", result.outcome);
+
+    deferredPrompt = null;
+
+    if (result.outcome === "accepted") {
+      installPanel.hidden = true;
+      installNote.classList.remove("show");
+    }
+  });
+
+  // Successful installation
+  window.addEventListener("appinstalled", () => {
+    installPanel.hidden = true;
+    installNote.classList.remove("show");
+
+    console.log("TableUp Kitchen installed successfully!");
+  });
 
 </script>
 
