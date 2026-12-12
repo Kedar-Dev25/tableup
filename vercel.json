@@ -2,6 +2,16 @@
   "routes": [
     {
       "src": "^/$",
+      "has": [
+        {
+          "type": "query",
+          "key": "table"
+        }
+      ],
+      "dest": "/index.html"
+    },
+    {
+      "src": "^/$",
       "dest": "/install.html"
     }
   ]
