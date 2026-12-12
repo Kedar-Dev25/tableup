@@ -464,8 +464,8 @@
     </div>
 
     <p class="header-subtitle">Restaurant Order Management</p>
-    <button id="install-app-btn" class="install-btn" hidden>
-  ↓ Install Kitchen App
+    <button id="install-app-btn" class="install-btn">
+  ↓ Install TableUp Kitchen
 </button>
   </header>
 
@@ -940,45 +940,62 @@
   }
 
   // 2. Get the Install button
-  let deferredPrompt = null;
+  
+let deferredPrompt = null;
 
-  const installButton = document.getElementById("install-app-btn");
+const installButton = document.getElementById("install-app-btn");
 
-  // 3. Listen for the browser's installation event
-  window.addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault();
+// Register Service Worker
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(
+        "./service-worker.js"
+      );
 
-    deferredPrompt = event;
-
-    if (installButton) {
-      installButton.hidden = false;
+      console.log("Service Worker registered:", registration.scope);
+    } catch (error) {
+      console.error("Service Worker registration failed:", error);
     }
   });
+}
 
-  // 4. Install the Kitchen App when the button is clicked
-  if (installButton) {
-    installButton.addEventListener("click", async () => {
-      if (!deferredPrompt) return;
+// Detect installation availability
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
 
-      deferredPrompt.prompt();
+  deferredPrompt = event;
+  installButton.hidden = false;
 
-      const result = await deferredPrompt.userChoice;
+  console.log("PWA installation is available");
+});
 
-      console.log("Installation result:", result.outcome);
+// Install button
+installButton.addEventListener("click", async () => {
 
-      deferredPrompt = null;
-      installButton.hidden = true;
-    });
+  if (!deferredPrompt) {
+    alert(
+      "To install TableUp Kitchen, open your browser menu and select 'Install app' or 'Add to Home screen'."
+    );
+    return;
   }
 
-  // 5. Detect successful installation
-  window.addEventListener("appinstalled", () => {
-    if (installButton) {
-      installButton.hidden = true;
-    }
+  deferredPrompt.prompt();
 
-    console.log("Kitchen App installed successfully!");
-  });
+  const result = await deferredPrompt.userChoice;
+
+  console.log("Installation result:", result.outcome);
+
+  deferredPrompt = null;
+  installButton.hidden = true;
+});
+
+// Detect successful installation
+window.addEventListener("appinstalled", () => {
+  installButton.hidden = true;
+  console.log("TableUp Kitchen installed!");
+});
+
 </script>
 
 </body>
