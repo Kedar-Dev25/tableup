@@ -1,6 +1,5 @@
 
 const CACHE_NAME = "tableup-kitchen-v1";
-
 const APP_FILES = [
   "./kitchen.html",
   "./manifest.json",
