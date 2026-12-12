@@ -1,0 +1,985 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>TableUp Kitchen</title>
+  <link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+    }
+
+    .header {
+      background: #111827;
+      color: white;
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .install-btn {
+  margin-top: 12px;
+  padding: 10px 15px;
+  background: #f59e0b;
+  color: #111827;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.install-btn[hidden] {
+  display: none;
+}
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand span {
+      color: #f59e0b;
+    }
+
+    .live-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #1f2937;
+      padding: 7px 11px;
+      border-radius: 30px;
+      font-size: 12px;
+      color: #d1fae5;
+    }
+
+    .live-dot {
+      height: 8px;
+      width: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .header-subtitle {
+      margin-top: 6px;
+      color: #9ca3af;
+      font-size: 12px;
+    }
+
+    .main {
+      max-width: 850px;
+      margin: auto;
+      padding: 18px 14px 40px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+
+    .summary-card {
+      background: white;
+      padding: 13px 10px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .summary-label {
+      font-size: 11px;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .summary-number {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .summary-card:nth-child(1) .summary-number {
+      color: #d97706;
+    }
+
+    .summary-card:nth-child(2) .summary-number {
+      color: #2563eb;
+    }
+
+    .summary-card:nth-child(3) .summary-number {
+      color: #16a34a;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .section-heading h2 {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .order-count {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 13px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex-shrink: 0;
+      padding: 9px 15px;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #6b7280;
+    }
+
+    .filter-btn.active {
+      background: #111827;
+      color: white;
+      border-color: #111827;
+    }
+
+    .new-alert {
+      display: none;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .new-alert.show {
+      display: block;
+    }
+
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .order-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    .order-card.is-new {
+      border: 2px solid #10b981;
+    }
+
+    .card-top {
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .order-number {
+      font-size: 12px;
+      color: #6b7280;
+      font-weight: 700;
+    }
+
+    .table-number {
+      font-size: 25px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .order-time {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 3px;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+    }
+
+    .new-badge {
+      background: #d1fae5;
+      color: #047857;
+      padding: 4px 9px;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .status {
+      padding: 6px 10px;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status-PLACED {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-PREPARING {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .status-READY {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-SERVED {
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+
+    .card-body {
+      padding: 15px;
+    }
+
+    .items-heading {
+      font-size: 11px;
+      color: #9ca3af;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      margin-bottom: 11px;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .item-quantity {
+      background: #f3f4f6;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .card-footer {
+      background: #f9fafb;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .total-label {
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .total-amount {
+      font-size: 19px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .action-btn {
+      padding: 11px 15px;
+      border-radius: 9px;
+      color: white;
+      background: #111827;
+      font-size: 12px;
+      font-weight: 800;
+      min-width: 130px;
+    }
+
+    .action-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .empty-state {
+      background: white;
+      border: 1px dashed #d1d5db;
+      border-radius: 14px;
+      padding: 45px 15px;
+      text-align: center;
+      color: #6b7280;
+    }
+
+    .empty-icon {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    .empty-state h3 {
+      font-size: 16px;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .empty-state p {
+      font-size: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      background: #111827;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 30;
+      width: max-content;
+      max-width: 90%;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .connection-error {
+      display: none;
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .header {
+        padding: 20px 25px;
+      }
+
+      .main {
+        padding: 25px 20px 50px;
+      }
+
+      .summary {
+        gap: 14px;
+      }
+
+      .summary-card {
+        padding: 17px;
+      }
+
+      .card-top, .card-body {
+        padding: 18px 20px;
+      }
+
+      .card-footer {
+        padding: 15px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">TableUp<span>.</span></div>
+
+      <div class="live-status">
+        <span class="live-dot"></span>
+        <span id="connection-text">Connecting...</span>
+      </div>
+    </div>
+
+    <p class="header-subtitle">Restaurant Order Management</p>
+    <button id="install-app-btn" class="install-btn" hidden>
+  ↓ Install Kitchen App
+</button>
+  </header>
+
+  <main class="main">
+
+    <section class="summary">
+      <div class="summary-card">
+        <div class="summary-label">New Orders</div>
+        <div class="summary-number" id="new-count">0</div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-label">Preparing</div>
+        <div class="summary-number" id="preparing-count">0</div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-label">Ready</div>
+        <div class="summary-number" id="ready-count">0</div>
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <h2>Order Queue</h2>
+      <span class="order-count" id="order-count">0 orders</span>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="ACTIVE">Active Orders</button>
+      <button class="filter-btn" data-filter="PLACED">New</button>
+      <button class="filter-btn" data-filter="PREPARING">Preparing</button>
+      <button class="filter-btn" data-filter="READY">Ready</button>
+      <button class="filter-btn" data-filter="SERVED">Served</button>
+    </div>
+
+    <div class="new-alert" id="new-alert">
+      🔔 New order received! Check the bottom of the queue.
+    </div>
+
+    <div class="connection-error" id="connection-error"></div>
+
+    <section class="orders-list" id="orders-list">
+      <div class="empty-state">
+        <div class="empty-icon">⏳</div>
+        <h3>Loading orders...</h3>
+        <p>Connecting to the kitchen database.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+    import {
+      getFirestore,
+      collection,
+      onSnapshot,
+      query,
+      orderBy,
+      doc,
+      updateDoc,
+      serverTimestamp
+    } from
+      "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+    // 1. FIREBASE CONFIGURATION
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB9QY1LFyOQjEgUWGISnVFGnE0x4nBMI1o",
+      authDomain: "restaurant-order-21a03.firebaseapp.com",
+      projectId: "restaurant-order-21a03",
+      storageBucket: "restaurant-order-21a03.firebasestorage.app",
+      messagingSenderId: "736171290504",
+      appId: "1:736171290504:web:37716aa3ea1fb7286ed43d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+
+    // 2. APPLICATION STATE
+
+    let orders = [];
+    let activeFilter = "ACTIVE";
+    let isFirstSnapshot = true;
+
+    const newOrderIds = new Set();
+    const updatingOrders = new Set();
+
+
+    // 3. HTML ELEMENTS
+
+    const ordersList = document.getElementById("orders-list");
+    const connectionText = document.getElementById("connection-text");
+    const connectionError = document.getElementById("connection-error");
+    const newAlert = document.getElementById("new-alert");
+
+
+    // 4. HELPER FUNCTIONS
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function formatTime(timestamp) {
+      if (!timestamp?.toDate) return "Time unavailable";
+
+      return timestamp.toDate().toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2500);
+    }
+
+
+    // 5. STATUS HELPERS
+
+    function getNextStatus(status) {
+      const nextStatuses = {
+        PLACED: "PREPARING",
+        PREPARING: "READY",
+        READY: "SERVED"
+      };
+
+      return nextStatuses[status] || null;
+    }
+
+    function getActionLabel(status) {
+      const labels = {
+        PLACED: "Start Preparing",
+        PREPARING: "Mark Ready",
+        READY: "Mark Served"
+      };
+
+      return labels[status] || "Completed";
+    }
+
+
+    // 6. FILTER ORDERS
+
+    function getFilteredOrders() {
+      if (activeFilter === "ACTIVE") {
+        return orders.filter(order => order.status !== "SERVED");
+      }
+
+      return orders.filter(order => order.status === activeFilter);
+    }
+
+
+    // 7. UPDATE SUMMARY
+
+    function updateSummary() {
+      document.getElementById("new-count").textContent =
+        orders.filter(order => order.status === "PLACED").length;
+
+      document.getElementById("preparing-count").textContent =
+        orders.filter(order => order.status === "PREPARING").length;
+
+      document.getElementById("ready-count").textContent =
+        orders.filter(order => order.status === "READY").length;
+
+      document.getElementById("order-count").textContent =
+        `${getFilteredOrders().length} orders`;
+    }
+
+
+    // 8. RENDER ORDER CARD
+
+    function createOrderCard(order) {
+
+      const isNew = newOrderIds.has(order.id);
+      const status = order.status || "PLACED";
+
+      const itemsHTML = (order.items || []).map(item => `
+        <div class="item-row">
+          <div class="item-name">
+            ${escapeHTML(item.name)}
+          </div>
+
+          <div class="item-quantity">
+            × ${escapeHTML(item.quantity)}
+          </div>
+        </div>
+      `).join("");
+
+      const nextStatus = getNextStatus(status);
+      const isUpdating = updatingOrders.has(order.id);
+
+      return `
+        <article class="order-card ${isNew ? "is-new" : ""}">
+
+          <div class="card-top">
+
+            <div>
+              <div class="order-number">
+                ORDER #${escapeHTML(order.id.slice(0, 6).toUpperCase())}
+              </div>
+
+              <div class="table-number">
+                Table ${String(order.table ?? "--").padStart(2, "0")}
+              </div>
+
+              <div class="order-time">
+                Received at ${formatTime(order.createdAt)}
+              </div>
+            </div>
+
+            <div class="card-badges">
+
+              ${isNew ? `
+                <span class="new-badge">NEW ORDER</span>
+              ` : ""}
+
+              <span class="status status-${escapeHTML(status)}">
+                ${escapeHTML(status)}
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="card-body">
+
+            <div class="items-heading">ORDER ITEMS</div>
+
+            ${itemsHTML || `
+              <div class="item-name">No items found</div>
+            `}
+
+          </div>
+
+          <div class="card-footer">
+
+            <div>
+              <div class="total-label">ORDER TOTAL</div>
+
+              <div class="total-amount">
+                ₹${Number(order.total || 0).toFixed(2)}
+              </div>
+            </div>
+
+            ${nextStatus ? `
+              <button
+                class="action-btn"
+                data-action="advance"
+                data-id="${escapeHTML(order.id)}"
+                ${isUpdating ? "disabled" : ""}
+              >
+                ${isUpdating ? "Updating..." : getActionLabel(status)}
+              </button>
+            ` : `
+              <span class="status status-SERVED">
+                COMPLETED ✓
+              </span>
+            `}
+
+          </div>
+
+        </article>
+      `;
+    }
+
+
+    // 9. RENDER ORDERS
+
+    function renderOrders() {
+      updateSummary();
+
+      const filteredOrders = getFilteredOrders();
+
+      if (filteredOrders.length === 0) {
+        ordersList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🍽️</div>
+            <h3>No orders here</h3>
+            <p>New orders will appear automatically.</p>
+          </div>
+        `;
+
+        return;
+      }
+
+      ordersList.innerHTML = filteredOrders
+        .map(createOrderCard)
+        .join("");
+    }
+
+
+    // 10. REAL-TIME FIRESTORE LISTENER
+
+    const ordersQuery = query(
+      collection(db, "orders"),
+      orderBy("createdAt", "asc")
+    );
+
+    onSnapshot(
+      ordersQuery,
+
+      snapshot => {
+
+        connectionText.textContent = "Live Updates";
+
+        connectionError.style.display = "none";
+
+        // Detect newly created orders.
+        if (!isFirstSnapshot) {
+
+          const addedOrders = snapshot.docChanges()
+            .filter(change => change.type === "added");
+
+          if (addedOrders.length > 0) {
+
+            addedOrders.forEach(change => {
+              newOrderIds.add(change.doc.id);
+            });
+
+            newAlert.classList.add("show");
+
+            showToast(
+              `${addedOrders.length} new order received!`
+            );
+
+          }
+        }
+
+        isFirstSnapshot = false;
+
+        // Keep orders in ascending arrival order.
+        // Oldest order first, newest order last.
+
+        orders = snapshot.docs.map(document => ({
+          id: document.id,
+          ...document.data()
+        }));
+
+        renderOrders();
+
+      },
+
+      error => {
+
+        console.error("Firestore listener error:", error);
+
+        connectionText.textContent = "Connection Error";
+
+        connectionError.style.display = "block";
+        connectionError.textContent =
+          "Unable to load orders. Check your Firestore permissions and internet connection.";
+
+      }
+    );
+
+
+    // 11. UPDATE ORDER STATUS
+
+    async function advanceOrder(orderId) {
+
+      if (updatingOrders.has(orderId)) return;
+
+      const order = orders.find(item => item.id === orderId);
+
+      if (!order) return;
+
+      const nextStatus = getNextStatus(order.status);
+
+      if (!nextStatus) return;
+
+      updatingOrders.add(orderId);
+      renderOrders();
+
+      try {
+
+        await updateDoc(
+          doc(db, "orders", orderId),
+          {
+            status: nextStatus,
+            updatedAt: serverTimestamp()
+          }
+        );
+
+        newOrderIds.delete(orderId);
+
+        newAlert.classList.remove("show");
+
+        showToast(`Order updated: ${nextStatus}`);
+
+      } catch (error) {
+
+        console.error("Status update error:", error);
+
+        showToast("Could not update order. Please retry.");
+
+      } finally {
+
+        updatingOrders.delete(orderId);
+        renderOrders();
+
+      }
+    }
+
+
+    // 12. EVENT LISTENERS
+
+    ordersList.addEventListener("click", event => {
+
+      const button = event.target.closest("[data-action='advance']");
+
+      if (!button) return;
+
+      const orderId = button.dataset.id;
+
+      advanceOrder(orderId);
+
+    });
+
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        document.querySelector(".filter-btn.active")
+          ?.classList.remove("active");
+
+        button.classList.add("active");
+
+        activeFilter = button.dataset.filter;
+
+        renderOrders();
+
+      });
+
+    });
+
+  </script>
+
+<script>
+  // 1. Register the Service Worker
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", async () => {
+      try {
+        const registration = await navigator.serviceWorker.register(
+          "./service-worker.js"
+        );
+
+        console.log("Service Worker registered:", registration.scope);
+      } catch (error) {
+        console.error("Service Worker registration failed:", error);
+      }
+    });
+  }
+
+  // 2. Get the Install button
+  let deferredPrompt = null;
+
+  const installButton = document.getElementById("install-app-btn");
+
+  // 3. Listen for the browser's installation event
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+
+    deferredPrompt = event;
+
+    if (installButton) {
+      installButton.hidden = false;
+    }
+  });
+
+  // 4. Install the Kitchen App when the button is clicked
+  if (installButton) {
+    installButton.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+
+      deferredPrompt.prompt();
+
+      const result = await deferredPrompt.userChoice;
+
+      console.log("Installation result:", result.outcome);
+
+      deferredPrompt = null;
+      installButton.hidden = true;
+    });
+  }
+
+  // 5. Detect successful installation
+  window.addEventListener("appinstalled", () => {
+    if (installButton) {
+      installButton.hidden = true;
+    }
+
+    console.log("Kitchen App installed successfully!");
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1081 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Spice Garden | Order Food</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green: #236b45;
+  --green-dark: #194e32;
+  --green-soft: #eaf4ed;
+  --orange: #e58a42;
+  --text: #242923;
+  --muted: #858b83;
+  --border: #eeeeea;
+  --bg: #f8f9f6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 112px;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  height: 68px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 18px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 39px;
+  height: 39px;
+  background: var(--green);
+  color: white;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.brand-caption {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.table-chip {
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+  padding: 23px 16px;
+}
+
+.welcome {
+  margin-bottom: 23px;
+}
+
+.welcome h1 {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.search-box {
+  margin-top: 17px;
+  position: relative;
+}
+
+.search-box span {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  color: #92978f;
+}
+
+.search-box input {
+  width: 100%;
+  height: 43px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 14px 0 40px;
+  outline: none;
+  font-size: 13px;
+}
+
+.search-box input:focus {
+  border-color: var(--green);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+
+.section-heading h2 {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.categories {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 19px;
+}
+
+.categories::-webkit-scrollbar {
+  display: none;
+}
+
+.category {
+  border: 1px solid #e8eae5;
+  background: white;
+  color: #646b63;
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.category.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.food-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 11px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.food-image {
+  width: 94px;
+  height: 94px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.food-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.food-name {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.food-description {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+  margin-top: 5px;
+}
+
+.food-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  margin-top: 11px;
+}
+
+.food-price {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.add-btn {
+  border: 1px solid #b7d5c0;
+  background: #f4faf5;
+  color: var(--green);
+  border-radius: 7px;
+  padding: 7px 15px;
+  font-size: 12px;
+  font-weight: 800;
+  min-width: 65px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--green-soft);
+  color: var(--green);
+  border-radius: 8px;
+  padding: 5px 7px;
+}
+
+.quantity button {
+  border: none;
+  background: transparent;
+  color: var(--green);
+  width: 20px;
+  height: 20px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.quantity span {
+  font-size: 12px;
+  font-weight: 800;
+  min-width: 10px;
+  text-align: center;
+}
+
+.empty-menu {
+  background: white;
+  border-radius: 12px;
+  padding: 35px 15px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.bottom-cart {
+  position: fixed;
+  z-index: 15;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  border-top: 1px solid var(--border);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  box-shadow: 0 -5px 20px #00000008;
+}
+
+.cart-inner {
+  max-width: 760px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cart-total {
+  min-width: 85px;
+}
+
+.cart-total small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 3px;
+}
+
+.cart-total strong {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.cart-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.view-bill-btn {
+  background: white;
+  border: 1px solid #cddbcf;
+  color: var(--green);
+  padding: 12px 13px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.place-order-btn {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 15px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.place-order-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* Bill bottom sheet */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #0007;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay.open {
+  display: flex;
+}
+
+.bill-sheet {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  border-radius: 19px 19px 0 0;
+  padding: 20px 19px calc(20px + env(safe-area-inset-bottom));
+  max-height: 88vh;
+  overflow-y: auto;
+  animation: slideUp .22s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: .7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  background: #dededb;
+  border-radius: 5px;
+  margin: -8px auto 19px;
+}
+
+.sheet-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.sheet-heading h2 {
+  font-size: 20px;
+}
+
+.close-btn {
+  background: #f2f3f0;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.sheet-subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.bill-list {
+  border-top: 1px solid var(--border);
+}
+
+.bill-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.bill-name {
+  flex: 1;
+}
+
+.bill-name strong {
+  display: block;
+  font-size: 13px;
+}
+
+.bill-name small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.bill-line-total {
+  font-size: 13px;
+  font-weight: 800;
+  min-width: 54px;
+  text-align: right;
+}
+
+.bill-summary {
+  padding-top: 14px;
+}
+
+.bill-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 11px 0;
+  color: #737970;
+  font-size: 13px;
+}
+
+.bill-row.grand {
+  border-top: 1px dashed #ddd;
+  padding-top: 15px;
+  margin-top: 16px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.bill-note {
+  color: #999;
+  font-size: 10px;
+  margin-top: 12px;
+}
+
+.sheet-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.clear-btn {
+  background: #fff1ef;
+  color: #bd5144;
+  border: none;
+  border-radius: 9px;
+  padding: 14px 13px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sheet-order-btn {
+  flex: 1;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 14px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sheet-order-btn:disabled {
+  opacity: .5;
+}
+
+.empty-bill {
+  text-align: center;
+  padding: 30px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 105px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: #252b26;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 8px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .2s;
+  z-index: 50;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media(min-width: 650px) {
+  .container {
+    padding-top: 30px;
+  }
+
+  .food-image {
+    width: 105px;
+    height: 100px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo">🍽</div>
+    <div>
+      <div class="brand-name">Spice Garden</div>
+      <div class="brand-caption">Fresh food, served with care</div>
+    </div>
+  </div>
+
+  <div class="table-chip" id="table-chip">Table --</div>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h1>What would you like to eat?</h1>
+    <p>Choose your favourite dishes from our menu.</p>
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        type="search"
+        id="search"
+        placeholder="Search for food..."
+      >
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <h2>Explore Menu</h2>
+      <span id="food-count">14 dishes</span>
+    </div>
+
+    <div class="categories" id="categories">
+      <button class="category active" data-category="All">All</button>
+      <button class="category" data-category="Starters">🥗 Starters</button>
+      <button class="category" data-category="Main Course">🍛 Main Course</button>
+      <button class="category" data-category="Breads">🫓 Breads</button>
+      <button class="category" data-category="Rice">🍚 Rice</button>
+      <button class="category" data-category="Drinks">🥤 Drinks</button>
+      <button class="category" data-category="Desserts">🍰 Desserts</button>
+    </div>
+
+    <div class="menu" id="menu"></div>
+  </section>
+
+</main>
+
+<!-- Fixed order bar -->
+
+<div class="bottom-cart">
+  <div class="cart-inner">
+
+    <div class="cart-total">
+      <small id="cart-count">0 items selected</small>
+      <strong id="cart-total">₹0</strong>
+    </div>
+
+    <div class="cart-actions">
+      <button class="view-bill-btn" onclick="openBill()">
+        View Bill
+      </button>
+
+      <button
+        class="place-order-btn"
+        id="place-order"
+        onclick="placeOrder()"
+        disabled
+      >
+        Place Order →
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bill sheet -->
+
+<div class="overlay" id="bill-overlay" onclick="outsideClose(event)">
+  <section class="bill-sheet">
+
+    <div class="sheet-handle"></div>
+
+    <div class="sheet-heading">
+      <h2>Order Summary</h2>
+      <button class="close-btn" onclick="closeBill()">×</button>
+    </div>
+
+    <p class="sheet-subtitle" id="bill-subtitle">
+  Review your selected items
+</p>
+
+    <div class="bill-list" id="bill-list"></div>
+
+    <div class="bill-summary">
+      <div class="bill-row">
+        <span>Subtotal</span>
+        <strong id="subtotal">₹0</strong>
+      </div>
+
+      <div class="bill-row">
+        <span>GST (5%)</span>
+        <strong id="tax">₹0</strong>
+      </div>
+
+      <div class="bill-row grand">
+        <span>Total Amount</span>
+        <strong id="grand-total">₹0</strong>
+      </div>
+    </div>
+
+    <p class="bill-note">
+      Taxes shown are dummy demo values.
+    </p>
+
+    <div class="sheet-buttons">
+      <button class="clear-btn" onclick="clearOrder()">
+        Clear Order
+      </button>
+
+      <button
+        class="sheet-order-btn"
+        id="sheet-place-order"
+        onclick="placeOrder()"
+        disabled
+      >
+        Confirm & Place Order
+      </button>
+    </div>
+
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+
+  import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
+  } from
+    "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB9QY1LFyOQjEgUWGISnVFGnE0x4nBMI1o",
+    authDomain: "restaurant-order-21a03.firebaseapp.com",
+    projectId: "restaurant-order-21a03",
+    storageBucket: "restaurant-order-21a03.firebasestorage.app",
+    messagingSenderId: "736171290504",
+    appId: "1:736171290504:web:37716aa3ea1fb7286ed43d"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+
+// 1. Read the table number from the URL
+const params = new URLSearchParams(window.location.search);
+const rawTable = params.get("table");
+
+const tableNumber = rawTable === null ? NaN : Number(rawTable);
+
+// 2. Validate the table number
+const isValidTable =
+  Number.isInteger(tableNumber) &&
+  tableNumber >= 1 &&
+  tableNumber <= 50;
+
+// 3. Update the table information in the UI
+document.getElementById("table-chip").textContent =
+  isValidTable
+    ? `Table ${String(tableNumber).padStart(2, "0")}`
+    : "Invalid Table";
+
+document.getElementById("bill-subtitle").textContent =
+  isValidTable
+    ? `Table ${String(tableNumber).padStart(2, "0")} · Review your selected items`
+    : "Invalid table";
+
+
+
+
+
+const menuItems = [
+  {id:1,name:"Paneer Tikka",category:"Starters",price:180,description:"Grilled paneer with Indian spices.",image:"https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400"},
+  {id:2,name:"Veg Spring Rolls",category:"Starters",price:120,description:"Crispy rolls with vegetable filling.",image:"https://images.unsplash.com/photo-1544025162-d76694265947?w=400"},
+  {id:3,name:"Hara Bhara Kebab",category:"Starters",price:150,description:"Green vegetable patties.",image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400"},
+  {id:4,name:"Paneer Butter Masala",category:"Main Course",price:220,description:"Paneer in creamy tomato gravy.",image:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400"},
+  {id:5,name:"Dal Makhani",category:"Main Course",price:170,description:"Slow-cooked creamy black lentils.",image:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400"},
+  {id:6,name:"Mix Veg Curry",category:"Main Course",price:160,description:"Fresh vegetables in Indian gravy.",image:"https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400"},
+  {id:7,name:"Butter Naan",category:"Breads",price:45,description:"Soft tandoor-baked naan.",image:"https://images.unsplash.com/photo-1600628422019-6c5b3f7b8b0a?w=400"},
+  {id:8,name:"Tandoori Roti",category:"Breads",price:25,description:"Traditional whole wheat roti.",image:"https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?w=400"},
+  {id:9,name:"Veg Biryani",category:"Rice",price:190,description:"Aromatic rice with vegetables.",image:"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=400"},
+  {id:10,name:"Jeera Rice",category:"Rice",price:120,description:"Basmati rice with cumin.",image:"https://images.unsplash.com/photo-1516684732162-798a0062be99?w=400"},
+  {id:11,name:"Cold Coffee",category:"Drinks",price:100,description:"Chilled creamy coffee.",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400"},
+  {id:12,name:"Fresh Lime Soda",category:"Drinks",price:70,description:"Refreshing lime soda.",image:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=400"},
+  {id:13,name:"Gulab Jamun",category:"Desserts",price:80,description:"Sweet dumplings in sugar syrup.",image:"https://images.unsplash.com/photo-1666190092159-6c1e7c9d0e6e?w=400"},
+  {id:14,name:"Ice Cream",category:"Desserts",price:90,description:"Vanilla scoop ice cream.",image:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400"}
+];
+
+let cart = {};
+let activeCategory = "All";
+let searchText = "";
+
+const money = amount =>
+  "₹" + amount.toFixed(2);
+
+function getBill() {
+  const items = menuItems.filter(item => cart[item.id] > 0);
+
+  const count = items.reduce(
+    (sum, item) => sum + cart[item.id], 0
+  );
+
+  const subtotal = items.reduce(
+    (sum, item) => sum + item.price * cart[item.id], 0
+  );
+
+  const tax = subtotal * 0.05;
+
+  return {
+    items,
+    count,
+    subtotal,
+    tax,
+    total: subtotal + tax
+  };
+}
+
+function renderMenu() {
+  const filtered = menuItems.filter(item => {
+    const categoryMatch =
+      activeCategory === "All" || item.category === activeCategory;
+
+    const searchMatch =
+      item.name.toLowerCase().includes(searchText) ||
+      item.category.toLowerCase().includes(searchText);
+
+    return categoryMatch && searchMatch;
+  });
+
+  document.getElementById("food-count").textContent =
+    `${filtered.length} dishes`;
+
+  const menu = document.getElementById("menu");
+
+  if (filtered.length === 0) {
+    menu.innerHTML = `
+      <div class="empty-menu">
+        No food items found. Try another search.
+      </div>
+    `;
+    return;
+  }
+
+  menu.innerHTML = filtered.map(item => {
+    const qty = cart[item.id] || 0;
+
+    return `
+      <article class="food-card">
+
+        <img
+          class="food-image"
+          src="${item.image}"
+          alt="${item.name}"
+          loading="lazy"
+          onerror="this.style.visibility='hidden'"
+        >
+
+        <div class="food-details">
+          <div class="food-name">${item.name}</div>
+          <div class="food-description">${item.description}</div>
+
+          <div class="food-bottom">
+            <span class="food-price">₹${item.price}</span>
+
+            ${
+              qty === 0
+              ? `<button class="add-btn" onclick="changeQty(${item.id},1)">ADD +</button>`
+              : `
+                <div class="quantity">
+                  <button onclick="changeQty(${item.id},-1)">−</button>
+                  <span>${qty}</span>
+                  <button onclick="changeQty(${item.id},1)">+</button>
+                </div>
+              `
+            }
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function changeQty(id, amount) {
+  cart[id] = (cart[id] || 0) + amount;
+
+  if (cart[id] <= 0) {
+    delete cart[id];
+  }
+
+  renderMenu();
+  renderBill();
+}
+
+function renderBill() {
+  const bill = getBill();
+
+  document.getElementById("cart-count").textContent =
+    `${bill.count} ${bill.count === 1 ? "item" : "items"} selected`;
+
+  document.getElementById("cart-total").textContent =
+    money(bill.total);
+
+  document.getElementById("subtotal").textContent =
+    money(bill.subtotal);
+
+  document.getElementById("tax").textContent =
+    money(bill.tax);
+
+  document.getElementById("grand-total").textContent =
+    money(bill.total);
+document.getElementById("place-order").disabled =
+  bill.count === 0 || isSubmitting || !isValidTable;
+
+document.getElementById("sheet-place-order").disabled =
+  bill.count === 0 || isSubmitting || !isValidTable;
+
+  const list = document.getElementById("bill-list");
+
+  if (bill.items.length === 0) {
+    list.innerHTML = `
+      <div class="empty-bill">
+        Your bill is empty.<br>
+        Add food items to see your bill here.
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = bill.items.map(item => `
+    <div class="bill-item">
+      <div class="bill-name">
+        <strong>${item.name}</strong>
+        <small>₹${item.price} × ${cart[item.id]}</small>
+      </div>
+
+      <div class="quantity">
+        <button onclick="changeQty(${item.id},-1)">−</button>
+        <span>${cart[item.id]}</span>
+        <button onclick="changeQty(${item.id},1)">+</button>
+      </div>
+
+      <div class="bill-line-total">
+        ${money(item.price * cart[item.id])}
+      </div>
+    </div>
+  `).join("");
+}
+
+function openBill() {
+  document.getElementById("bill-overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeBill() {
+  document.getElementById("bill-overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function outsideClose(event) {
+  if (event.target.id === "bill-overlay") {
+    closeBill();
+  }
+}
+
+function clearOrder() {
+  const bill = getBill();
+
+  if (bill.count === 0) return;
+
+  if (!confirm("Remove all items from your order?")) return;
+
+  cart = {};
+  renderMenu();
+  renderBill();
+  showToast("Your order has been cleared");
+}
+
+let isSubmitting = false;
+
+async function placeOrder() {
+  if (isSubmitting) return;
+
+  const bill = getBill();
+if (!isValidTable) {
+  showToast("Invalid table. Please scan the QR code again.");
+  return;
+}
+  if (bill.count === 0) return;
+
+  isSubmitting = true;
+
+  const bottomButton = document.getElementById("place-order");
+  const sheetButton = document.getElementById("sheet-place-order");
+
+  bottomButton.disabled = true;
+  sheetButton.disabled = true;
+
+  bottomButton.textContent = "Placing...";
+  sheetButton.textContent = "Placing...";
+
+  const order = {
+    table: tableNumber,
+
+    items: bill.items.map(item => ({
+      id: item.id,
+      name: item.name,
+      quantity: cart[item.id],
+      unitPrice: item.price,
+      lineTotal: item.price * cart[item.id]
+    })),
+
+    subtotal: bill.subtotal,
+    tax: bill.tax,
+    total: bill.total,
+
+    status: "PLACED",
+    createdAt: serverTimestamp()
+  };
+
+  try {
+    const docRef = await addDoc(collection(db, "orders"), order);
+
+    console.log("Order saved:", docRef.id);
+
+    cart = {};
+    
+    renderMenu();
+    renderBill();
+    closeBill();
+
+    showToast("Order placed successfully! ✓");
+
+  } catch (error) {
+    console.error("Firebase error:", error);
+    showToast("Order failed. Please try again.");
+
+  } finally {
+    isSubmitting = false;
+
+    bottomButton.textContent = "Place Order →";
+    sheetButton.textContent = "Confirm & Place Order";
+
+    renderBill();
+  }
+}
+ 
+
+  
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+
+document.getElementById("categories").addEventListener("click", event => {
+  const button = event.target.closest(".category");
+
+  if (!button) return;
+
+  activeCategory = button.dataset.category;
+
+  document.querySelectorAll(".category").forEach(category => {
+    category.classList.toggle("active", category === button);
+  });
+
+  renderMenu();
+});
+
+document.getElementById("search").addEventListener("input", event => {
+  searchText = event.target.value.trim().toLowerCase();
+  renderMenu();
+});
+
+Object.assign(window, {
+  openBill,
+  closeBill,
+  outsideClose,
+  clearOrder,
+  changeQty,
+  placeOrder
+});
+
+renderMenu();
+renderBill();
+</script>
+
+</body>
+</html>
